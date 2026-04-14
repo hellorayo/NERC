@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NERC — New England Research Cloud</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+
+  :root {
+    --bg:           #05080f;
+    --surface:      #090e1a;
+    --surface2:     #0e1628;
+    --blue:         #2b7fff;
+    --blue-bright:  #5599ff;
+    --blue-glow:    rgba(43,127,255,0.14);
+    --teal:         #00d4b4;
+    --teal-dim:     rgba(0,212,180,0.10);
+    --text:         #dce5f5;
+    --muted:        #5e6e90;
+    --border:       rgba(43,127,255,0.13);
+    --white:        #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── NAV ─────────────────────────────────── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6vw;
+    background: rgba(5,8,15,0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo-placeholder {
+    height: 36px;
+    width: 120px;
+    flex-shrink: 0;
+    background: var(--surface2);
+    border: 1px dashed rgba(43,127,255,0.3);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.8rem;
+    list-style: none;
+  }
+
+  .nav-links li a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    white-space: nowrap;
+  }
+
+  .nav-links li a:hover { color: var(--blue-bright); }
+
+  /* button overrides — must come after the general rule */
+  .nav-links li a.nav-cta {
+    background: var(--blue);
+    color: #fff;
+    padding: 0.45rem 1.1rem;
+    border-radius: 5px;
+    letter-spacing: 0.04em;
+    border: 1px solid transparent;
+    transition: background 0.2s, box-shadow 0.2s;
+  }
+
+  .nav-links li a.nav-cta:hover {
+    background: var(--blue-bright);
+    color: #fff;
+    box-shadow: 0 0 16px rgba(43,127,255,0.4);
+  }
+
+  .nav-links li a.nav-cta-outline {
+    background: transparent;
+    color: var(--text);
+    padding: 0.45rem 1.1rem;
+    border-radius: 5px;
+    letter-spacing: 0.04em;
+    border: 1px solid var(--border);
+    transition: border-color 0.2s, background 0.2s, color 0.2s;
+  }
+
+  .nav-links li a.nav-cta-outline:hover {
+    border-color: rgba(43,127,255,0.4);
+    background: var(--blue-glow);
+    color: var(--blue-bright);
+  }
+
+  /* ─── HERO ────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    padding-top: 64px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(43,127,255,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(43,127,255,0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse 90% 80% at 50% 10%, black 20%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .hero-glow {
+    position: absolute;
+    top: -180px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 860px;
+    height: 560px;
+    background: radial-gradient(ellipse, rgba(43,127,255,0.10) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 5rem 6vw 3rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--teal-dim);
+    border: 1px solid rgba(0,212,180,0.22);
+    border-radius: 100px;
+    padding: 0.32rem 1rem;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 2.2rem;
+    animation: fadeUp 0.55s ease both;
+  }
+
+  .eyebrow-dot {
+    width: 6px; height: 6px;
+    background: var(--teal);
+    border-radius: 50%;
+    animation: blink 2.2s infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0.3; }
+  }
+
+  .hero-wordmark {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: clamp(5.5rem, 16vw, 11rem);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--white);
+    margin-bottom: 0.55rem;
+    animation: fadeUp 0.55s 0.08s ease both;
+  }
+
+  .hero-fullname {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 400;
+    font-size: clamp(1rem, 2.5vw, 1.45rem);
+    color: var(--muted);
+    letter-spacing: 0.01em;
+    margin-bottom: 3.5rem;
+    animation: fadeUp 0.55s 0.16s ease both;
+  }
+
+  /* ── 50% ── */
+  .savings-block {
+    margin-bottom: 3.2rem;
+    animation: fadeUp 0.55s 0.24s ease both;
+  }
+
+  .savings-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+  }
+
+  .savings-figure {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: clamp(5rem, 14vw, 9.5rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--teal);
+    text-shadow:
+      0 0 40px rgba(0,212,180,0.36),
+      0 0 90px rgba(0,212,180,0.10);
+  }
+
+  .savings-caption {
+    margin-top: 0.5rem;
+    font-size: clamp(0.82rem, 1.7vw, 0.97rem);
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  .savings-caption strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* CTAs */
+  .hero-ctas {
+    display: flex;
+    gap: 0.85rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 0.55s 0.32s ease both;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--blue);
+    color: #fff;
+    padding: 0.8rem 1.85rem;
+    border-radius: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.87rem;
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    transition: background 0.22s, box-shadow 0.22s, transform 0.18s;
+    box-shadow: 0 3px 22px rgba(43,127,255,0.3);
+  }
+
+  .btn-primary:hover {
+    background: var(--blue-bright);
+    box-shadow: 0 3px 32px rgba(43,127,255,0.5);
+    transform: translateY(-1px);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: transparent;
+    color: var(--text);
+    padding: 0.8rem 1.85rem;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.87rem;
+    font-weight: 500;
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    transition: border-color 0.22s, background 0.22s, color 0.22s;
+  }
+
+  .btn-ghost:hover {
+    border-color: rgba(43,127,255,0.4);
+    background: var(--blue-glow);
+    color: var(--blue-bright);
+  }
+
+  /* ─── DIFFERENTIATOR BAR ─── */
+  .diff-bar {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .diff-item {
+    padding: 1.9rem 2.5vw;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    border-right: 1px solid var(--border);
+    transition: background 0.22s;
+  }
+
+  .diff-item:last-child { border-right: none; }
+  .diff-item:hover { background: var(--surface2); }
+
+  .diff-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    background: var(--blue-glow);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--blue-bright);
+    margin-top: 2px;
+  }
+
+  .diff-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.35rem;
+    line-height: 1.25;
+  }
+
+  .diff-desc {
+    font-size: 0.79rem;
+    color: var(--muted);
+    line-height: 1.62;
+    font-weight: 400;
+  }
+
+  /* ─── SHARED SECTION ─── */
+  .section {
+    padding: 5rem 6vw;
+  }
+
+  .section-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--blue-bright);
+    margin-bottom: 0.85rem;
+  }
+
+  .section-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(1.65rem, 3.5vw, 2.4rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 0.65rem;
+    letter-spacing: -0.01em;
+  }
+
+  .section-sub {
+    font-size: 0.93rem;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+    max-width: 480px;
+  }
+
+  /* ─── CUSTOMERS ─── */
+  .customers-section {
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .customers-section .section-sub { margin: 0 auto; }
+
+  .logos-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1.1rem;
+    margin-top: 2.8rem;
+  }
+
+  /* When you have real PNGs, use <img src="..." class="uni-logo"> */
+  .uni-logo {
+    width: 140px;
+    height: 78px;
+    object-fit: contain;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    filter: grayscale(60%) brightness(0.9);
+    transition: filter 0.25s, border-color 0.25s, transform 0.22s;
+    padding: 12px;
+    display: block;
+  }
+
+  .uni-logo:hover {
+    filter: grayscale(0%) brightness(1.1);
+    border-color: rgba(43,127,255,0.4);
+    transform: translateY(-2px);
+  }
+
+  /* placeholder tiles until real PNGs are dropped in */
+  .uni-placeholder {
+    width: 140px;
+    height: 78px;
+    background: var(--surface);
+    border: 1px dashed rgba(43,127,255,0.2);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    text-align: center;
+    padding: 8px;
+    line-height: 1.35;
+    transition: border-color 0.22s, background 0.22s;
+  }
+
+  .uni-placeholder:hover {
+    border-color: rgba(43,127,255,0.38);
+    background: var(--surface2);
+  }
+
+  /* ─── MISSION ─── */
+  .mission-section {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mission-section::before {
+    content: '';
+    position: absolute;
+    bottom: -150px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 700px;
+    height: 380px;
+    background: radial-gradient(ellipse, rgba(43,127,255,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .mission-inner {
+    max-width: 660px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .mission-quote {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(1.15rem, 2.6vw, 1.75rem);
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.48;
+    margin-bottom: 2.2rem;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 1.8rem 6vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-nav {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .footer-nav a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 0.77rem;
+    transition: color 0.2s;
+  }
+
+  .footer-nav a:hover { color: var(--blue-bright); }
+
+  .footer-copy {
+    font-size: 0.74rem;
+    color: var(--muted);
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 760px) {
+    .nav-links { display: none; }
+    .diff-bar  { grid-template-columns: 1fr; }
+    .diff-item { border-right: none; border-bottom: 1px solid var(--border); }
+    .diff-item:last-child { border-bottom: none; }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <!--
+    Replace this div with your own logo:
+    <img src="moc-logo.png" alt="MOC Alliance" style="height:36px;">
+  -->
+  <div class="nav-logo-placeholder">Your Logo</div>
+
+  <ul class="nav-links">
+    <li><a href="#">About</a></li>
+    <li><a href="#">Programs</a></li>
+    <li><a href="#">News</a></li>
+    <li><a href="#">Services</a></li>
+    <li><a href="#" class="nav-cta">Request a Project</a></li>
+    <li><a href="#" class="nav-cta nav-cta-outline">Contact Us</a></li>
+  </ul>
+</nav>
+
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+
+  <div class="hero-body">
+
+    <div class="hero-eyebrow">
+      <span class="eyebrow-dot"></span>
+      Research-grade cloud infrastructure
+    </div>
+
+    <div class="hero-wordmark">NERC</div>
+    <div class="hero-fullname">New England Research Cloud</div>
+
+    <div class="savings-block">
+      <p class="savings-eyebrow">Researchers save up to</p>
+      <div class="savings-figure">50%</div>
+      <p class="savings-caption">on their cloud computing costs compared to public options<br><strong>when using NERC</strong></p>
+    </div>
+
+    <div class="hero-ctas">
+      <a href="#" class="btn-primary">Request a Project</a>
+      <a href="#" class="btn-ghost">Contact Us →</a>
+    </div>
+
+  </div>
+
+  <!-- 3 differentiators -->
+  <div class="diff-bar">
+
+    <div class="diff-item">
+      <div class="diff-icon">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      </div>
+      <div>
+        <div class="diff-title">Built for research workflows</div>
+        <div class="diff-desc">VMs, containers, storage, AI/ML, and cloud-native research tools — all in one place.</div>
+      </div>
+    </div>
+
+    <div class="diff-item">
+      <div class="diff-icon">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+      </div>
+      <div>
+        <div class="diff-title">Better economics for serious data work</div>
+        <div class="diff-desc">Lower than public cloud, pay-as-you-go pricing, and zero egress fees.</div>
+      </div>
+    </div>
+
+    <div class="diff-item">
+      <div class="diff-icon">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div>
+        <div class="diff-title">Academic governance, open infrastructure</div>
+        <div class="diff-desc">Institutional backing, federation support, and far less vendor lock-in.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- CUSTOMERS -->
+<section class="section customers-section" id="customers">
+  <div class="reveal">
+    <h2 class="section-title">Our Customers</h2>
+    <p class="section-sub">Top universities rely on NERC for affordable, high-performance research cloud infrastructure.</p>
+  </div>
+
+  <div class="reveal" style="margin-top: 2.8rem;">
+    <!-- Row 1: 4 logos -->
+    <div style="display:flex; justify-content:center; gap:1.1rem; margin-bottom:1.1rem;">
+      <div class="uni-placeholder">Boston<br>University</div>
+      <div class="uni-placeholder">Yale</div>
+      <div class="uni-placeholder">NYU</div>
+      <div class="uni-placeholder">Harvard</div>
+    </div>
+    <!-- Row 2: 3 logos centered -->
+    <div style="display:flex; justify-content:center; gap:1.1rem;">
+      <div class="uni-placeholder">Dartmouth</div>
+      <div class="uni-placeholder">Northeastern</div>
+      <div class="uni-placeholder">U of Illinois</div>
+    </div>
+  </div>
+
+  <div class="reveal" style="text-align:center; margin-top:2.6rem;">
+    <a href="#" class="btn-primary" style="background: var(--blue-bright); box-shadow: 0 3px 18px rgba(43,127,255,0.25);">Contact Us</a>
+  </div>
+</section>
+
+
+<!-- MISSION -->
+<section class="section mission-section">
+  <div class="mission-inner reveal">
+    <p class="section-label">Mission</p>
+    <p class="mission-quote">
+      The MOC Alliance aims to accelerate the pace of discovery and innovation in an open production research-focused cloud.
+    </p>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="nav-logo-placeholder" style="width:90px; height:28px; font-size:0.55rem;">Logo</div>
+  <ul class="footer-nav">
+    <li><a href="#">About</a></li>
+    <li><a href="#">Services</a></li>
+    <li><a href="#">News</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <span class="footer-copy">© 2025 MOC Alliance · New England Research Cloud</span>
+</footer>
+
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const io  = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  els.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
